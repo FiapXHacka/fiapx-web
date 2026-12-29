@@ -24,7 +24,7 @@ export function Scene({ t }: { t: number }) {
       <path d="M0 84 H160" stroke="#d8d4c4" strokeWidth="0.8" strokeDasharray="7 6" />
       <g transform={`translate(${6 + t * 118} 65)`}>
         <path d="M0 2 Q0 0 2 0 H20 L27 7 V14 H0Z" fill="#f4f1e8" />
-        <path d="M0 8 H27 V14 H0Z" fill="#e8590c" />
+        <path d="M0 8 H27 V14 H0Z" fill="#ed145b" />
         <path d="M19 2 L24.5 7 H19Z M3 2 H9 V7 H3Z M11 2 H17 V7 H11Z" fill="#2b3a42" />
         <circle cx="6" cy="14" r="3" fill="#15191b" />
         <circle cx="21" cy="14" r="3" fill="#15191b" />

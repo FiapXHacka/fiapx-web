@@ -43,6 +43,7 @@ ela, o site mostra o produto e o exemplo, mas não oferece contas. Para ligar o 
 - **Status** por polling a cada 3 s, só enquanto há vídeo na fila ou em processamento (ADR-0010).
 - **Token** em `sessionStorage`; com o token expirado (60 min, sem refresh token, ADR-0011), a tela pede a senha e os
   envios em andamento continuam depois.
+- **Tema** escuro por padrão; o botão no topo troca para o claro e a escolha fica no `localStorage`.
 - **Imagens** lidas uma a uma de dentro do `.zip`, com requisições `Range` na URL pré-assinada (`zip.ts`): a galeria não baixa
   o arquivo inteiro. Cada miniatura ainda baixa um PNG em tamanho real; se isso pesar, o `video-processor` pode gerar miniaturas.
 - **Exemplo da página inicial:** `public/exemplo.zip` é a saída real da plataforma para um clipe da animação `Scene.tsx`.

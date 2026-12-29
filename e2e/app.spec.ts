@@ -9,7 +9,7 @@ const mp4 = (name: string, buffer = sample) => ({ name, mimeType: 'video/mp4', b
 async function signUp(page: Page) {
   const account = { email: `e2e-${randomUUID()}@example.test`, password: randomUUID() };
   await page.goto('/');
-  await page.getByRole('banner').getByRole('link', { name: 'Criar conta' }).click();
+  await page.getByRole('link', { name: 'Criar conta' }).first().click();
   await page.getByLabel('Nome').fill('João Teste');
   await page.getByLabel('E-mail').fill(account.email);
   await page.getByLabel('Senha', { exact: true }).fill(account.password);
@@ -157,4 +157,17 @@ test('the landing page opens the sample', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Abrir a imagem do segundo 1' }).click();
   await expect(page.getByAltText('Vídeo em 0:01')).toBeVisible();
+});
+
+test('starts dark and remembers the chosen theme', async ({ page }) => {
+  const background = () => page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor);
+  await page.goto('/');
+  expect(await background()).toBe('rgb(13, 13, 15)');
+  await page.getByRole('button', { name: 'Usar tema claro' }).click();
+  expect(await background()).toBe('rgb(247, 247, 248)');
+  await page.goto('/#entrar');
+  await page.reload();
+  expect(await background()).toBe('rgb(247, 247, 248)');
+  await page.getByRole('button', { name: 'Usar tema escuro' }).click();
+  expect(await background()).toBe('rgb(13, 13, 15)');
 });

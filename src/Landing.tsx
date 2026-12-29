@@ -4,6 +4,7 @@ import { Brand } from './Brand';
 import { SAMPLE_URL, sampleFrames } from './frames';
 import { Viewer } from './Gallery';
 import { Scene } from './Scene';
+import { ThemeToggle } from './ThemeToggle';
 import { Player, Strip, useClip } from './Timeline';
 import type { ZipEntry } from './zip';
 
@@ -28,6 +29,7 @@ export function Landing() {
       <header className="bar">
         <Brand />
         <nav aria-label="Conta">
+          <ThemeToggle />
           {accountsOpen ? (
             <>
               <a href="#entrar">Entrar</a>
@@ -168,11 +170,11 @@ function Slide() {
     <svg viewBox="0 0 160 100" aria-hidden="true">
       <rect width="160" height="100" fill="#2b3a42" />
       <rect x="18" y="12" width="124" height="70" rx="2" fill="#f7f5ee" />
-      <path d="M28 24 H82 M28 33 H66" stroke="#12382e" strokeWidth="4" />
+      <path d="M28 24 H82 M28 33 H66" stroke="#23282b" strokeWidth="4" />
       <path d="M30 72 V58 H42 V72Z M48 72 V48 H60 V72Z M66 72 V54 H78 V72Z" fill="#6c9d95" />
-      <path d="M84 72 V40 H96 V72Z" fill="#e8590c" />
+      <path d="M84 72 V40 H96 V72Z" fill="#ed145b" />
       <circle cx="120" cy="46" r="13" fill="#6c9d95" />
-      <path d="M120 46 V33 A13 13 0 0 1 133 46Z" fill="#e8590c" />
+      <path d="M120 46 V33 A13 13 0 0 1 133 46Z" fill="#ed145b" />
       <path d="M8 100 Q22 80 36 100Z M52 100 Q66 82 80 100Z M98 100 Q112 80 126 100Z" fill="#151d21" />
     </svg>
   );
@@ -184,7 +186,7 @@ function Inspection() {
       <rect width="160" height="100" fill="#cbb9a3" />
       <path d="M0 25 H160 M0 50 H160 M0 75 H160 M30 0 V25 M90 0 V25 M140 0 V25 M60 25 V50 M120 25 V50 M30 50 V75 M90 50 V75 M140 50 V75 M60 75 V100 M120 75 V100" stroke="#ab967d" strokeWidth="2" />
       <path d="M96 0 L88 20 L99 34 L86 52 L95 66 L84 84 L90 100" fill="none" stroke="#3c2f25" strokeWidth="3.5" />
-      <circle cx="92" cy="48" r="27" fill="none" stroke="#e8590c" strokeWidth="4" />
+      <circle cx="92" cy="48" r="27" fill="none" stroke="#ed145b" strokeWidth="4" />
     </svg>
   );
 }

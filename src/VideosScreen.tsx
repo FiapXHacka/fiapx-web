@@ -3,6 +3,7 @@ import type { Video, VideoApi, VideoStatus } from './api';
 import { Brand } from './Brand';
 import { Gallery } from './Gallery';
 import { Scene } from './Scene';
+import { ThemeToggle } from './ThemeToggle';
 import { ACCEPT } from './upload';
 import { useUploads } from './useUploads';
 import { useVideos } from './useVideos';
@@ -71,6 +72,7 @@ export function VideosScreen({ api, openId, name, onLogout }: Props) {
       <header className="bar">
         <Brand />
         <span className="user">{name}</span>
+        <ThemeToggle />
         <button className="link" onClick={onLogout}>
           Sair
         </button>

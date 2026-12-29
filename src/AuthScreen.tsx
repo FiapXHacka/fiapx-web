@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { login, register } from './api';
 import { Brand } from './Brand';
+import { ThemeToggle } from './ThemeToggle';
 
 type OnLogin = (token: string, expiresIn: number) => void;
 
@@ -38,9 +39,12 @@ export function AuthScreen({ creating, notice, onLogin }: { creating: boolean; n
 
   return (
     <main className="auth">
-      <a href="#" className="home" aria-label="FIAP X, página inicial">
-        <Brand />
-      </a>
+      <div className="top">
+        <a href="#" className="home" aria-label="FIAP X, página inicial">
+          <Brand />
+        </a>
+        <ThemeToggle />
+      </div>
       <h1>{creating ? 'Crie sua conta' : 'Entre na sua conta'}</h1>
       {notice && <p className="muted">{notice}</p>}
       <form onSubmit={onSubmit}>

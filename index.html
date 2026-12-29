@@ -3,9 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'><g fill='%2312382e'><rect y='4' width='8' height='20' rx='2'/><rect x='10' y='4' width='8' height='20' rx='2'/></g><rect x='20' y='4' width='8' height='20' rx='2' fill='%23e8590c'/></svg>" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'><g fill='%23f4f4f6'><rect y='4' width='8' height='20' rx='2'/><rect x='10' y='4' width='8' height='20' rx='2'/></g><rect x='20' y='4' width='8' height='20' rx='2' fill='%23ed145b'/></svg>" />
     <meta name="description" content="Envie um vídeo e baixe um .zip com uma imagem de cada segundo." />
+    <script>
+      // Before the first paint, so the page does not flash in the other theme. The choice is made in ThemeToggle.tsx.
+      try {
+        if (localStorage.getItem('fiapx.theme') === 'light') document.documentElement.dataset.theme = 'light';
+      } catch {}
+    </script>
     <title>FIAP X: imagens de cada segundo do vídeo</title>
   </head>
   <body>
