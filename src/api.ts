@@ -143,15 +143,10 @@ export function videoApi(auth: Auth) {
       await authed(`/videos/${id}/upload-complete`, { method: 'POST', signal });
     },
 
-    /**
-     * A link cannot carry the token, so this follows the 302 with fetch, takes the final presigned URL and drops the
-     * body: the browser then downloads the zip itself, without holding it in memory.
-     * Works while the page and the API share an origin. On GitHub Pages the API has to return the URL as JSON.
-     */
+    /** A presigned URL of the .zip. A link cannot carry the token, so the page asks for the URL and then opens it. */
     async downloadUrl(id: string): Promise<string> {
-      const response = await authed(`/videos/${encodeURIComponent(id)}/download`);
-      await response.body?.cancel();
-      return response.url;
+      const response = await authed(`/videos/${encodeURIComponent(id)}/download-url`);
+      return ((await response.json()) as { url: string }).url;
     },
   };
 }

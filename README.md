@@ -33,8 +33,7 @@ ela, o site mostra o produto e o exemplo, mas não oferece contas. Para ligar o 
 1. CORS no API Gateway (`fiapx-infra-k8s`): origem `https://fiapxhacka.github.io`, métodos `GET` e `POST`, cabeçalhos
    `Authorization` e `Content-Type`, e `Retry-After` exposto.
 2. A mesma origem em `video_storage_cors_allowed_origins` (`fiapx-infra-db`).
-3. Um endpoint na `video-api` que devolva a URL de download em JSON (veja **Download** abaixo) e o uso dele em `api.ts`.
-4. Definir `API_URL` e rodar o workflow de novo.
+3. Definir `API_URL` e rodar o workflow de novo.
 
 ## Decisões
 
@@ -49,5 +48,5 @@ ela, o site mostra o produto e o exemplo, mas não oferece contas. Para ligar o 
 - **Exemplo da página inicial:** `public/exemplo.zip` é a saída real da plataforma para um clipe da animação `Scene.tsx`.
 - **Limites e prazos** mostrados na tela (500 MB, 10 min, 7 e 30 dias) repetem os da plataforma (ADR-0008 e ADR-0018). Se
   mudarem lá, mude em `upload.ts`, `VideoCard.tsx` e `Landing.tsx`.
-- **Download:** segue o `302` com `fetch`, pega a URL pré-assinada final e deixa o navegador baixar o arquivo.
-  Isso depende de a página e a API estarem na mesma origem. No GitHub Pages, a API precisa devolver a URL em JSON.
+- **Download:** `GET /videos/{id}/download-url` devolve a URL pré-assinada em JSON e o navegador baixa o arquivo direto do S3. O
+  `302` de `/download` não serve para outra origem: o navegador mandaria `Origin: null`, e o CORS do bucket recusaria.
